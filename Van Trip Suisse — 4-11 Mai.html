@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Van Trip Suisse — 4-11 Mai</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital@0;1&display=swap');
+:root{--bg:#0a0a0a;--gold:#C9A84C;--gold2:#E8C87A;--white:#fff;--grey:#888;--panel:#141414;--panel2:#1a1a1a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.hero{position:relative;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80&fit=crop');background-size:cover;background-position:center 40%;animation:szoom 12s ease forwards}
+@keyframes szoom{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.08) 40%,rgba(10,10,10,.88) 80%,rgba(10,10,10,1) 100%)}
+.hero-content{position:relative;padding:0 24px 52px;animation:fup .9s ease both}
+@keyframes fup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.4);border-radius:20px;padding:4px 14px;margin-bottom:14px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,13vw,64px);font-weight:400;line-height:1.0;margin-bottom:14px}
+.hero-title em{font-style:italic;color:var(--gold2)}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.62);margin-bottom:22px;max-width:320px}
+.hero-stats{display:flex;gap:6px;flex-wrap:wrap}
+.hstat{font-size:12px;font-weight:500;color:rgba(255,255,255,.82);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:5px 14px}
+.scroll-cue{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.5;animation:fup 1.2s .8s ease both}
+.scroll-cue span{font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.sdot{width:4px;height:4px;border-radius:50%;background:#fff;animation:sd 1.6s infinite}
+@keyframes sd{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(4px)}}
+.alert-travaux{margin:20px 16px 0;background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.3);border-radius:var(--r);padding:16px}
+.alert-head{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.alert-body{font-size:12px;color:#ccc;line-height:1.7}
+.alert-body strong{color:#fff;font-weight:600}
+.section{padding:32px 16px 0}
+.section-title{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.bcard{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:16px}
+.bcard .val{font-size:24px;font-weight:700;line-height:1}
+.bcard .val.gold{color:var(--gold)}
+.bcard .lbl{font-size:11px;color:var(--grey);margin-top:4px}
+.budget-table{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);overflow:hidden}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px}
+.brow:last-child{border-bottom:none}
+.brow .label{color:var(--grey)}
+.brow .amount{font-weight:600}
+.brow .amount.free{color:#4ade80}
+.brow .amount.gold{color:var(--gold)}
+.brow.total{background:rgba(201,168,76,.06);border-top:1px solid rgba(201,168,76,.2)}
+.brow.total .label{color:#fff;font-weight:600}
+.days-wrap{padding:28px 16px 0}
+.day-card{border-radius:var(--r);overflow:hidden;margin-bottom:12px;border:1px solid rgba(255,255,255,.07);transition:border-color .25s}
+.day-card.active{border-color:rgba(201,168,76,.3)}
+.day-cover{position:relative;height:210px;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.day-cover-img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;display:block}
+.day-card.active .day-cover-img{transform:scale(1.03)}
+.day-cover-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1) 30%,rgba(10,10,10,.92) 100%)}
+.day-cover-info{position:absolute;bottom:0;left:0;right:0;padding:14px 16px}
+.day-cover-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.day-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.day-tag.green{color:#4ade80;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.25)}
+.day-tag.amber{color:var(--gold);background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3)}
+.day-km{font-size:11px;color:rgba(255,255,255,.5)}
+.day-chev{font-size:11px;color:rgba(255,255,255,.4);transition:transform .25s,color .2s}
+.day-card.active .day-chev{transform:rotate(90deg);color:var(--gold)}
+.day-title{font-size:16px;font-weight:600;line-height:1.25}
+.day-body{display:none;background:var(--panel)}
+.day-card.active .day-body{display:block}
+.spot-block{padding:16px 16px 0}
+.spot-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.spot-coord{font-size:10px;color:#3a7bd5;font-family:monospace;letter-spacing:.04em;display:block;margin-bottom:6px}
+.spot-desc{font-size:12px;color:var(--grey);line-height:1.65}
+.sub-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:18px 16px 8px}
+.itin-block{margin:0 16px;background:var(--panel2);border-radius:10px;padding:10px 14px}
+.itin-row{display:flex;align-items:baseline;gap:8px;font-size:11px;padding:3px 0}
+.itin-t{color:rgba(201,168,76,.65);min-width:46px;font-size:10px}
+.itin-r{color:#ccc;flex:1}
+.itin-d{color:var(--grey);font-size:10px;white-space:nowrap}
+.acts-scroll{display:flex;gap:10px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.acts-scroll::-webkit-scrollbar{display:none}
+.act-card{flex-shrink:0;width:155px;border-radius:10px;overflow:hidden;background:var(--panel2);border:1px solid rgba(255,255,255,.07)}
+.act-photo{width:100%;height:95px;object-fit:cover;display:block}
+.act-info{padding:9px 10px}
+.act-tags-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.atag{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px}
+.atag.bar{background:rgba(212,83,126,.15);color:#D4537E}
+.atag.sport{background:rgba(55,138,221,.15);color:#378ADD}
+.atag.photo{background:rgba(201,168,76,.15);color:var(--gold)}
+.atag.chill{background:rgba(74,222,128,.15);color:#4ade80}
+.atag.easy{background:rgba(136,136,136,.12);color:#aaa}
+.atag.free{background:rgba(74,222,128,.1);color:#86efac}
+.act-name{font-size:12px;font-weight:600;line-height:1.3;margin-bottom:3px}
+.act-desc{font-size:10px;color:var(--grey);line-height:1.5}
+.info-blocks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px}
+.info-block{background:var(--panel2);border-radius:10px;padding:11px 12px}
+.info-block-lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.info-block-txt{font-size:11px;color:#ccc;line-height:1.55}
+.alert-inline{margin:10px 16px 16px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:10px;padding:10px 12px;font-size:11px;color:#d4b96a;line-height:1.6}
+.pb{padding-bottom:16px}
+.footer{margin-top:32px;padding:24px 24px 52px;text-align:center;border-top:1px solid rgba(201,168,76,.12)}
+.footer-note{font-size:11px;color:var(--grey);line-height:1.8}
+.footer-note strong{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Van Trip · Mai 2026</div>
+    <h1 class="hero-title">Suisse<br><em>Sauvage</em></h1>
+    <p class="hero-desc">6 nuits bivouac dans les plus beaux spots des Alpes. Zéro hôtel, zéro camping — juste la nature.</p>
+    <div class="hero-stats">
+      <span class="hstat">4 → 11 mai</span>
+      <span class="hstat">~1 560 km</span>
+      <span class="hstat">0 € hébergement</span>
+      <span class="hstat">3 potes + 1 van</span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Découvrir</span><div class="sdot"></div></div>
+</section>
+
+<div class="alert-travaux">
+  <div class="alert-head">⚠ Travaux RN57 — Important aller-retour</div>
+  <div class="alert-body">
+    <strong>13 avril → 24 juillet 2026</strong> — RN57 fermée sens <strong>Suisse → France</strong> entre La Cluse-et-Mijoux et Pontarlier.<br><br>
+    <strong>Aller (4 mai) :</strong> Pas de souci, sens France → Suisse ouvert.<br>
+    <strong>Retour (nuit 10-11 mai) :</strong> Déviation <strong>RD437 → RD9 → RD45</strong> (signalée sur place). +20-30 min. Alternative : Genève → A40 → A6.
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-title">Budget estimé / personne</div>
+  <div class="budget-grid">
+    <div class="bcard"><div class="val gold">~350 €</div><div class="lbl">Budget total / pers.</div></div>
+    <div class="bcard"><div class="val">0 €</div><div class="lbl">Hébergement</div></div>
+  </div>
+  <div class="budget-table">
+    <div class="brow"><span class="label">Carburant (÷ 3)</span><span class="amount">~90 €</span></div>
+    <div class="brow"><span class="label">Vignette suisse (÷ 3)</span><span class="amount">~14 €</span></div>
+    <div class="brow"><span class="label">Nourriture · 7 jours</span><span class="amount">~105 €</span></div>
+    <div class="brow"><span class="label">Activités gratuites</span><span class="amount free">0 €</span></div>
+    <div class="brow"><span class="label">Activités payantes (opt.)</span><span class="amount">~50-80 €</span></div>
+    <div class="brow"><span class="label">Bars & apéros</span><span class="amount">~40 €</span></div>
+    <div class="brow"><span class="label">Imprévus</span><span class="amount">~30 €</span></div>
+    <div class="brow total"><span class="label">Total estimé</span><span class="amount gold">330 – 380 €</span></div>
+  </div>
+</section>
+
+<section class="days-wrap">
+  <div class="section-title">Programme jour par jour</div>
+  <div id="dc"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-note">
+    <strong>strassen.ch</strong> — état des cols avant chaque étape<br>
+    <strong>RN57 fermée sens Suisse → France</strong> jusqu'au 24 juillet<br>
+    Vignette suisse <strong>CHF 40</strong> à acheter dès la frontière
+  </div>
+</footer>
+
+<script>
+const TL={bar:"Bar",sport:"Sport",photo:"Photo",chill:"Chill",easy:"Facile"};
+const days=[
+{tag:"Lun 4 mai",style:"green",title:"Roissy → Lac de Joux",km:"~370 km · 3h30",
+img:"https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80&fit=crop",
+spot:"Lac de Joux — Rive sud, L'Abbaye",coord:"46.6230° N, 6.2860° E",
+desc:"Premier bivouac dans le Jura suisse à 1000m. Lac calme entouré de forêts, eau limpide, silence total.",
+itin:[{t:"Matin",r:"Roissy → A1 → A6 → A36 → Pontarlier",d:"~310 km"},{t:"",r:"N57 → Frontière Vallorbe → Lac de Joux",d:"~60 km"},{t:"19h-20h",r:"Arrivée Lac de Joux",d:"Total ~370 km"}],
+acts:[
+{name:"Balade coucher de soleil",desc:"Sentier rive sud, 45 min. Lumière dorée à 20h45.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=75&fit=crop"},
+{name:"Baignade",desc:"Eau froide ~12°C mais limpide. Pour les courageux.",tags:["sport"],free:true,img:"https://images.unsplash.com/photo-1530870110042-98b2cb110834?w=400&q=75&fit=crop"},
+{name:"Pêche",desc:"Truite, perche. Permis journalier ~CHF 20.",tags:["chill"],free:false,img:"https://images.unsplash.com/photo-1500039436846-25ae2f11882e?w=400&q=75&fit=crop"},
+{name:"Café de L'Abbaye",desc:"Bar bord du lac, terrasse, bières locales.",tags:["bar"],free:false,img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=75&fit=crop"},
+{name:"Lever de soleil",desc:"Brume matinale à 6h10. Ouvrir les portes du van.",tags:["photo","chill"],free:true,img:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=400&q=75&fit=crop"}
+],
+sleep:"Parking en herbe rive sud côté L'Abbaye. Terrain plat, aucune restriction.",
+photo:"Lever 6h10 — brume sur le lac, reflets dorés sur l'eau.",
+alert:"Achetez la vignette CHF 40 dès la frontière à Vallorbe."},
+
+{tag:"Mar 5 mai",style:"green",title:"Lac de Joux → Lac de Brienz",km:"~130 km · 1h45",
+img:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80&fit=crop",
+spot:"Forêt de Axalp — 900m d'altitude",coord:"46.7450° N, 8.0510° E",
+desc:"Eaux turquoise intenses entourées de montagnes à 2000m. Bivouac en forêt avec vue plongeante.",
+itin:[{t:"Matinée",r:"L'Abbaye → Lausanne A9 → A1 → A8",d:"~110 km"},{t:"",r:"Brienz → Route de Axalp",d:"~20 km"},{t:"18h-19h",r:"Arrivée clairière Axalp",d:"Total ~130 km"}],
+acts:[
+{name:"Cascade de Giessbach",desc:"30 min à pied. Chute spectaculaire en plusieurs étages.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1520962880247-cfaf541c8724?w=400&q=75&fit=crop"},
+{name:"Funiculaire historique",desc:"Le plus vieux de Suisse (1879). ~CHF 5 aller.",tags:["easy"],free:false,img:"https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=400&q=75&fit=crop"},
+{name:"Sentier Brienz → Iseltwald",desc:"4 km le long des eaux turquoise, terrain plat.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?w=400&q=75&fit=crop"},
+{name:"Kayak sur le lac",desc:"Location à Brienz ~CHF 25/h. Vue sur les Alpes.",tags:["sport"],free:false,img:"https://images.unsplash.com/photo-1472746729193-f9b302e8bca4?w=400&q=75&fit=crop"},
+{name:"Strandbar Brienz",desc:"Bar de plage, terrasse les pieds dans l'eau.",tags:["bar","chill"],free:false,img:"https://images.unsplash.com/photo-1525268323446-0505b6fe7778?w=400&q=75&fit=crop"}
+],
+sleep:"Clairière forêt de Axalp, ~900m. Terrain incliné — prévoir calage du van.",
+photo:"Lumière rasante sur le turquoise entre 7h et 9h.",
+alert:null},
+
+{tag:"Mer 6 mai",style:"green",title:"Brienz → Lauterbrunnen",km:"~50 km · 45 min",
+img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&fit=crop&crop=bottom",
+spot:"Stechelberg — Fond de vallée",coord:"46.5595° N, 7.9070° E",
+desc:"72 cascades tombent de falaises à 300m de hauteur. Entouré de chutes d'eau, falaises verticales partout.",
+itin:[{t:"Matinée",r:"Axalp → Brienz → A8 Interlaken",d:"~30 km"},{t:"",r:"Interlaken → Lauterbrunnen → Stechelberg",d:"~20 km"},{t:"17h-18h",r:"Arrivée Stechelberg",d:"Total ~50 km"}],
+acts:[
+{name:"Sentier des cascades",desc:"Sentier plat. On passe au pied de chaque cascade. ~2h A/R.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?w=400&q=75&fit=crop"},
+{name:"Staubbach — 297m",desc:"Plus haute cascade de Suisse. Chemin jusqu'à la base.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1501426026826-31c667bdf23d?w=400&q=75&fit=crop"},
+{name:"Randonnée → Mürren",desc:"Village sans voiture perché. 2h, vue sur l'Eiger.",tags:["sport","photo"],free:true,img:"https://images.unsplash.com/photo-1452378174528-3090a4bba7b2?w=400&q=75&fit=crop"},
+{name:"Tyrolienne & Canyon",desc:"Opérateurs locaux. ~CHF 80-120/pers.",tags:["sport"],free:false,img:"https://images.unsplash.com/photo-1516939884455-1445c8652f83?w=400&q=75&fit=crop"},
+{name:"Horner Pub",desc:"Bar mythique des van-lifers. Ambiance décontractée.",tags:["bar","chill"],free:false,img:"https://images.unsplash.com/photo-1546869185-7a18ad850d8c?w=400&q=75&fit=crop"}
+],
+sleep:"Parking Stechelberg, plat, officiel. Nuit en van tolérée.",
+photo:"Staubbach en golden hour à 20h30. Brouillard matinal 6h-8h.",
+alert:null},
+
+{tag:"Jeu 7 mai",style:"green",title:"Lauterbrunnen → Col du Grimsel",km:"~80 km · 1h30",
+img:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80&fit=crop",
+spot:"Lac du Grimsel — Bord du barrage",coord:"46.5710° N, 8.3360° E",
+desc:"Paysage lunaire à 1908m. Lac de barrage aux eaux noires, roches grises, zéro arbre. La nuit la plus sauvage — ciel étoilé exceptionnel.",
+itin:[{t:"Matinée",r:"Stechelberg → A8 Interlaken → Meiringen",d:"~40 km"},{t:"",r:"Meiringen → Route du Grimsel (asphaltée)",d:"~40 km"},{t:"18h",r:"Arrivée lac du Grimsel",d:"Total ~80 km"}],
+acts:[
+{name:"Tour du lac à pied",desc:"~3h. Terrain rocheux, ambiance planète Mars.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=75&fit=crop"},
+{name:"Marche sur le barrage",desc:"Vue vertigineuse sur le lac en contrebas.",tags:["easy"],free:true,img:"https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=400&q=75&fit=crop"},
+{name:"Observation des étoiles",desc:"Voie lactée à l'œil nu. Zéro pollution lumineuse.",tags:["chill","photo"],free:true,img:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=400&q=75&fit=crop"},
+{name:"Gorges de l'Aar",desc:"Gorges de granit à Meiringen. ~CHF 10.",tags:["easy","photo"],free:false,img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&q=75&fit=crop"},
+{name:"Grimsel Hospiz",desc:"Auberge depuis 1142 au bord du lac. Fondues, bières.",tags:["bar","chill"],free:false,img:"https://images.unsplash.com/photo-1567696911980-2eed69a46042?w=400&q=75&fit=crop"}
+],
+sleep:"Bord du lac côté est du barrage. 0-2°C la nuit — sacs de couchage chauds.",
+photo:"Coucher de soleil rouge sur les roches à 20h45. Ciel étoilé toute la nuit.",
+alert:"Vérifier ouverture du col sur strassen.ch. Températures proches de 0°C."},
+
+{tag:"Ven 8 mai",style:"green",title:"Grimsel → Vallée du Trient",km:"~100 km · 1h45",
+img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80&fit=crop",
+spot:"Le Châtelard — Parking forestier",coord:"46.0690° N, 6.9920° E",
+desc:"Vallée encaissée, quasi-inconnue des touristes. Rivière turquoise, forêts denses, hameau de 50 habitants.",
+itin:[{t:"Matinée",r:"Grimsel → Brig via A9 vallée du Rhône",d:"~50 km"},{t:"",r:"A9 → Martigny → Route du Châtelard",d:"~50 km"},{t:"18h-19h",r:"Arrivée vallée du Trient",d:"Total ~100 km"}],
+acts:[
+{name:"Gorges du Trient",desc:"Chemin taillé dans la roche, passerelles suspendues. ~1h30 A/R. Gratuit.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&q=75&fit=crop"},
+{name:"Randonnée glacier Trient",desc:"4h A/R, +800m. Vue sur le glacier.",tags:["sport","photo"],free:true,img:"https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=400&q=75&fit=crop"},
+{name:"Baignade rivière",desc:"Eau turquoise ~8°C. Trouver une zone calme.",tags:["sport"],free:true,img:"https://images.unsplash.com/photo-1530870110042-98b2cb110834?w=400&q=75&fit=crop"},
+{name:"Via Alpina tronçon Trient",desc:"Sentier mythique vers Col de Balme. 2-3h aller.",tags:["sport","photo"],free:true,img:"https://images.unsplash.com/photo-1548104080-4b4a02f8e2f8?w=400&q=75&fit=crop"},
+{name:"Bar Le Trient",desc:"Petit bar local au Châtelard. Terrasse. ~21h.",tags:["bar","chill"],free:false,img:"https://images.unsplash.com/photo-1532634993-15f421e42ec0?w=400&q=75&fit=crop"}
+],
+sleep:"Parking forestier bord de rivière. Forêt publique valaisanne.",
+photo:"Rivière turquoise en contre-jour 10h-13h. Golden hour dans les gorges.",
+alert:null},
+
+{tag:"Sam 9 mai",style:"green",title:"Trient → Lac de l'Hongrin",km:"~90 km · 1h30",
+img:"https://images.unsplash.com/photo-1542401886-65d6c61db217?w=800&q=80&fit=crop",
+spot:"Barrage de l'Hongrin — Rive nord",coord:"46.4257° N, 7.0492° E",
+desc:"Lac secret des Préalpes vaudoises. Entouré de forêts de sapins, aucun village, aucun touriste. Le plus calme du programme.",
+itin:[{t:"Matinée",r:"Châtelard → Martigny A9",d:"~15 km"},{t:"",r:"A9 → Aigle → Route des Mosses → Hongrin",d:"~75 km"},{t:"18h-19h",r:"Arrivée lac de l'Hongrin",d:"Total ~90 km"}],
+acts:[
+{name:"Tour du lac en forêt",desc:"~2h dans les sapins. Facile, zéro monde.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&q=75&fit=crop"},
+{name:"Pêche au barrage",desc:"Truite arc-en-ciel. Permis journalier ~CHF 20.",tags:["chill"],free:false,img:"https://images.unsplash.com/photo-1500039436846-25ae2f11882e?w=400&q=75&fit=crop"},
+{name:"Randonnée Pic Chaussy",desc:"Depuis Les Mosses (20 min). Vue panoramique. 3h A/R.",tags:["sport","photo"],free:true,img:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=75&fit=crop"},
+{name:"VTT Les Mosses",desc:"Station à 20 min. Pistes balisées, location.",tags:["sport"],free:false,img:"https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?w=400&q=75&fit=crop"},
+{name:"Apéro Café des Mosses",desc:"Station à 20 min. Terrasse vue montagne.",tags:["bar","chill"],free:false,img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=75&fit=crop"}
+],
+sleep:"Parking barrage rive nord. Terrain plat, vue directe lac et sapins.",
+photo:"Reflets des sapins dans le lac 7h-9h. Brume matinale possible.",
+alert:null},
+
+{tag:"Dim 10 → Lun 11",style:"amber",title:"Dernière journée + Retour de nuit",km:"~310 km retour",
+img:"https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=800&q=80&fit=crop",
+spot:"Journée Hongrin — Départ 21h-22h",coord:"",
+desc:"Dernière journée complète. Profiter jusqu'à la golden hour puis route de nuit vers Roissy. Rendu van lundi 9h.",
+itin:[{t:"Journée",r:"Activités libres au lac de l'Hongrin",d:""},{t:"21h-22h",r:"Départ → Aigle → A9 → Lausanne → A1",d:""},{t:"",r:"A1 → Vallorbe → Déviation RD437-RD9-RD45",d:"~310 km"},{t:"3h-4h",r:"Arrivée Roissy — dodo dans le van",d:""},{t:"9h00",r:"Rendu du van lundi 11 mai",d:""}],
+acts:[
+{name:"Balade matinale",desc:"Dernière golden hour suisse avant de plier bagages.",tags:["easy","photo"],free:true,img:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=75&fit=crop"},
+{name:"Baignade dans le lac",desc:"Si météo clémente. Eau froide mais propre.",tags:["sport"],free:true,img:"https://images.unsplash.com/photo-1530870110042-98b2cb110834?w=400&q=75&fit=crop"},
+{name:"Dernier repas au lac",desc:"Raclette ou fondue au réchaud bord de l'eau.",tags:["chill"],free:false,img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=75&fit=crop"},
+{name:"Dernier apéro Les Mosses",desc:"20 min depuis l'Hongrin. Dernier verre suisse.",tags:["bar","chill"],free:false,img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=75&fit=crop"}
+],
+sleep:"Van garé au parking Roissy CDG après 3h du matin. Rendu lundi 11 mai à 9h.",
+photo:"Dernière lumière suisse à 20h30 sur le lac avant le départ.",
+alert:"⚠ Retour : RN57 fermée sens Suisse→France. Déviation obligatoire RD437 → RD9 → RD45. Prévoir +25 min. Alternative : Genève → A40 → A6."}
+];
+
+const dc=document.getElementById('dc');
+days.forEach((d,i)=>{
+  const itin=d.itin.map(s=>`<div class="itin-row"><span class="itin-t">${s.t}</span><span class="itin-r">${s.r}</span>${s.d?`<span class="itin-d">${s.d}</span>`:''}</div>`).join('');
+  const acts=d.acts.map(a=>{
+    const tags=a.tags.map(t=>`<span class="atag ${t}">${TL[t]}</span>`).join('')+(a.free?`<span class="atag free">Gratuit</span>`:'');
+    return`<div class="act-card"><img class="act-photo" src="${a.img}" alt="${a.name}" loading="lazy"><div class="act-info"><div class="act-tags-row">${tags}</div><div class="act-name">${a.name}</div><div class="act-desc">${a.desc}</div></div></div>`;
+  }).join('');
+  dc.innerHTML+=`<div class="day-card" id="dc-${i}">
+    <div class="day-cover" onclick="tog(${i})">
+      <img class="day-cover-img" src="${d.img}" alt="${d.title}" loading="${i===0?'eager':'lazy'}">
+      <div class="day-cover-grad"></div>
+      <div class="day-cover-info">
+        <div class="day-cover-top"><span class="day-tag ${d.style}">${d.tag}</span><span class="day-km">${d.km}</span><span class="day-chev">▶</span></div>
+        <div class="day-title">${d.title}</div>
+      </div>
+    </div>
+    <div class="day-body">
+      ${d.spot?`<div class="spot-block"><div class="spot-name">${d.spot}</div>${d.coord?`<span class="spot-coord">${d.coord}</span>`:''}<div class="spot-desc">${d.desc}</div></div>`:`<div class="spot-block"><div class="spot-desc">${d.desc}</div></div>`}
+      <div class="sub-label">Itinéraire</div>
+      <div class="itin-block">${itin}</div>
+      <div class="sub-label">Activités — choisissez sur place</div>
+      <div class="acts-scroll">${acts}</div>
+      <div class="sub-label">Bivouac & Photo</div>
+      <div class="info-blocks">
+        <div class="info-block"><div class="info-block-lbl">Bivouac</div><div class="info-block-txt">${d.sleep}</div></div>
+        <div class="info-block"><div class="info-block-lbl">Photo</div><div class="info-block-txt">${d.photo}</div></div>
+      </div>
+      ${d.alert?`<div class="alert-inline">${d.alert}</div>`:'<div class="pb"></div>'}
+    </div>
+  </div>`;
+});
+
+function tog(i){document.getElementById('dc-'+i).classList.toggle('active')}
+document.getElementById('dc-0').classList.add('active');
+</script>
+</body>
+</html>
